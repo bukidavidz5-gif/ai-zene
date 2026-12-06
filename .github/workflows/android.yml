@@ -36,11 +36,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Debug kulcstár létrehozása
+            - name: Debug kulcstár létrehozása
         run: |
-          mkdir -p ~/.android
+          mkdir -p ~/.config/.android
           keytool -genkeypair -v \
-            -keystore ~/.android/debug.keystore \
+            -keystore ~/.config/.android/debug.keystore \
             -storepass android \
             -alias AndroidDebugKey \
             -keypass android \
