@@ -23,16 +23,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Android SDK beállítása
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
+
+      - name: Android SDK csomagok telepítése
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
       - name: Gradle 8.7 beállítása
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Android SDK beállítása
-        uses: android-actions/setup-android@v3
-
-      - name: Android SDK csomagok
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: APK lefordítása
         run: gradle assembleDebug
