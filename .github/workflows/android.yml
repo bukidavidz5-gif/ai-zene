@@ -35,7 +35,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-            - name: Debug kulcstár létrehozása
+
+      - name: Debug kulcstár létrehozása
         run: |
           mkdir -p ~/.android
           keytool -genkeypair -v \
